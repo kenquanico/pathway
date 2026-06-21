@@ -3,7 +3,6 @@ import { onMounted, ref } from 'vue'
 
 const scrolled = ref(false)
 const navLinks = ['About', 'Features', 'Customers', 'Updates', 'Help']
-const logos = ['Acme Corp', 'Quantum', 'Echo Valley', 'Celestial', 'PULSE', 'APEX']
 
 const featureLinks = [
   {
@@ -185,7 +184,7 @@ onMounted(() => {
       </section>
 
       <section class="logo-strip" data-reveal>
-        <div v-for="logo in logos" :key="logo" class="logo-word">{{ logo }}</div>
+        <img src="/assets/logo-strip.svg" alt="Acme Corp, Quantum, Echo Valley, Celestial, Pulse and Apex logos" />
       </section>
 
       <section class="progress-section section-blue" data-reveal>
@@ -612,20 +611,16 @@ onMounted(() => {
   min-height: 84px;
   align-items: center;
   justify-content: center;
-  gap: 31px;
   overflow: hidden;
   padding: 0 max(28px, calc((100vw - var(--page)) / 2 + 28px));
   background: #ffffff;
-  color: #aeb4c4;
 }
 
-.logo-word {
-  white-space: nowrap;
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  opacity: 0.74;
-  filter: grayscale(1);
+.logo-strip img {
+  display: block;
+  width: min(720px, 72vw);
+  height: auto;
+  opacity: 0.58;
 }
 
 .progress-section {
